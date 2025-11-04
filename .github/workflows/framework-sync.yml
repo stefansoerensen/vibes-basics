@@ -1,0 +1,23 @@
+name: Framework Sync Check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 9 * * 1'  # Montags 9 Uhr
+
+jobs:
+  check-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Version Bump
+        run: |
+          echo "Framework Version: $(date +%Y.%m.%d)"
+      
+      - name: Create Release Notes
+        if: github.event_name == 'push'
+        run: |
+          echo "📝 Creating release notes..."
+          git log --oneline -5
