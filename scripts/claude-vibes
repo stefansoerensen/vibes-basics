@@ -1,0 +1,20 @@
+#!/bin/bash
+# Claude wrapper with automatic context
+
+# Load all context
+CONTEXT=$(cat .claude/context.yml 2>/dev/null || echo "No context")
+STICKY=$(cat .claude/sticky-rules.md 2>/dev/null || echo "No sticky rules")
+ADRS=$(ls -1 adr/*.md 2>/dev/null | grep -v template || echo "No ADRs")
+
+# Create full prompt
+echo "## PROJECT CONTEXT:
+$CONTEXT
+
+## STICKY RULES:
+$STICKY
+
+## ACTIVE ADRs:
+$ADRS
+
+## TASK:
+$@" | claude-code
